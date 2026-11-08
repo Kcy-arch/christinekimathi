@@ -33,7 +33,7 @@ function Work() {
               {p.gallery && (
                 <div className={`mt-6 grid gap-3 ${p.galleryWide ? "grid-cols-2 md:grid-cols-3" : "grid-cols-3 md:grid-cols-5"}`}>
                   {p.gallery.map((g) => (
-                    <img key={g} src={g} alt={`${p.title} — more work`} loading="lazy" className={`${p.galleryWide ? (p.gallery.length === 1 ? "col-span-full" : "aspect-video") : "aspect-[4/5]"} w-full rounded-sm object-cover shadow-md transition-transform hover:-translate-y-1`} />
+                    <img key={g} src={g} alt={`${p.title} — more work`} loading="lazy" className={`${p.galleryWide ? (p.gallery?.length === 1 ? "col-span-full" : "aspect-video") : "aspect-[4/5]"} w-full rounded-sm object-cover shadow-md transition-transform hover:-translate-y-1`} />
                   ))}
                 </div>
               )}
