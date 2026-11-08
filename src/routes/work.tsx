@@ -4,10 +4,10 @@ import { projects } from "@/lib/site";
 export const Route = createFileRoute("/work")({
   head: () => ({
     meta: [
-      { title: "Work — Christine Kimathi, Graphic Designer" },
+      { title: "Work — Christine Kimathi, Creative Designer" },
       { name: "description", content: "Brand books, identities, banners and social posters designed by Christine Kimathi." },
       { property: "og:title", content: "Work — Christine Kimathi" },
-      { property: "og:description", content: "Brand identity and graphic design projects by Christine Kimathi." },
+      { property: "og:description", content: "Brand identity and creative design projects by Christine Kimathi." },
     ],
   }),
   component: Work,

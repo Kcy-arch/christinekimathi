@@ -6,13 +6,13 @@ import { projects, FIORA_URL } from "@/lib/site";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Christine Kimathi — Graphic & Brand Identity Designer" },
+      { title: "Christine Kimathi — Creative & Brand Identity Designer" },
       {
         name: "description",
         content:
-          "Portfolio of Christine Kimathi, graphic designer, brand identity designer and founder of Fiora — Where Brands Bloom.",
+          "Portfolio of Christine Kimathi, creative designer, brand identity designer and founder of Fiora — Where Brands Bloom.",
       },
-      { property: "og:title", content: "Christine Kimathi — Graphic & Brand Identity Designer" },
+      { property: "og:title", content: "Christine Kimathi — Creative & Brand Identity Designer" },
       {
         property: "og:description",
         content: "Brand identities, campaigns and visual stories by Christine Kimathi, founder of Fiora.",
@@ -32,7 +32,7 @@ function Index() {
         <div className="mx-auto grid max-w-7xl gap-10 px-5 pb-16 pt-10 md:grid-cols-12 md:px-10 md:pt-16">
           <div className="relative z-10 md:col-span-7">
             <p className="rise text-xs font-semibold uppercase tracking-[0.3em] text-muted-foreground">
-              Graphic Designer · Brand Identity · Visual Communicator
+              Creative Designer · Brand Identity · Visual Communicator
             </p>
             <h1 className="rise mt-6 font-display text-[18vw] leading-[0.85] tracking-tight md:text-[9.5rem]">
               Design
