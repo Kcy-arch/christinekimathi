@@ -6,7 +6,7 @@ export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
       { title: "Contact — Hire Christine Kimathi" },
-      { name: "description", content: "Get in touch with Christine Kimathi for brand identity, logo and graphic design work." },
+      { name: "description", content: "Get in touch with Christine Kimathi for brand identity, logo and creative design work." },
       { property: "og:title", content: "Contact Christine Kimathi" },
       { property: "og:description", content: "Start a brand identity or design project with Christine Kimathi of Fiora." },
     ],

@@ -31,9 +31,14 @@ export const FIORA_URL = "https://designedbyfiora.lovable.app";
 
 export const zayreGallery = [z1.url, z2.url, z3.url, z4.url, z5.url, z6.url];
 
-export const projects: { no: string; title: string; kind: string; year: string; img: string; blurb: string; gallery?: string[]; galleryWide?: boolean }[] = [
+export const projects: { no: string; title: string; kind: string; year: string; img: string; blurb: string; client: string; brief: string; approach: string; outcome: string; role: string; gallery?: string[]; galleryWide?: boolean }[] = [
   {
     no: "01",
+    client: 'Independent school, Kenya',
+    brief: 'Palm Moraine came to me with a motto — “Refined Gems” — but no consistent look. Every flyer, report card and signboard was designed differently.',
+    approach: 'I started from the motto: a crest that frames a gem, a classic serif for authority and gold accents for the sense of quiet excellence. Then I wrote the rules — colours, type, spacing, do’s and don’ts.',
+    outcome: 'A complete brand book the school can hand to any printer or designer and get the same result every time.',
+    role: 'Brand strategy, crest & logo, brand book',
     title: "Palm Moraine School",
     kind: "Brand Identity · Brand Book",
     year: "2025",
@@ -45,6 +50,11 @@ export const projects: { no: string; title: string; kind: string; year: string; 
   },
   {
     no: "02",
+    client: 'Wellness & massage studio',
+    brief: 'Meraki wanted to feel like a sanctuary before a client ever walked in — calm, soulful, and clearly premium.',
+    approach: 'I leaned on the meaning of “meraki” — doing something with soul. Soft neutrals, a flowing organic line drawn like touch, and an editorial serif logotype that feels unhurried.',
+    outcome: 'An identity and guide that makes every touchpoint — from social posts to price lists — feel like a deep breath.',
+    role: 'Concept, logo, colour & type system, brand book',
     title: "Meraki Massage",
     kind: "Brand Identity · Wellness",
     year: "2025",
@@ -56,6 +66,11 @@ export const projects: { no: string; title: string; kind: string; year: string; 
   },
   {
     no: "03",
+    client: 'African cuisine restaurant',
+    brief: 'Luma House needed web banners that made people hungry and showed off the warmth of African food.',
+    approach: 'I paired playful hand lettering with illustrated details and built two moods: a rich dark edition for evenings and a fresh green edition for daytime offers.',
+    outcome: 'A flexible banner pair the restaurant rotates across its website and socials.',
+    role: 'Art direction, lettering, illustration, layout',
     title: "Luma House",
     kind: "Web Banners · Food",
     year: "2024",
@@ -67,6 +82,11 @@ export const projects: { no: string; title: string; kind: string; year: string; 
   },
   {
     no: "04",
+    client: 'Food vendor',
+    brief: 'Tt Flavors wanted one poster that sells — fast — in a crowded social feed.',
+    approach: 'A bold diagonal split, a confident red and a menu hierarchy you can read in two seconds, ending in a direct call to order.',
+    outcome: 'A scroll-stopping poster built to turn views into orders.',
+    role: 'Poster design, copy hierarchy',
     title: "Tt Flavors",
     kind: "Social Poster · Food",
     year: "2024",
@@ -76,6 +96,11 @@ export const projects: { no: string; title: string; kind: string; year: string; 
   },
   {
     no: "05",
+    client: 'Gadget shop, Nairobi',
+    brief: 'Zayre Gadgets needed a steady weekly presence on social media that looked like one brand, not random posts.',
+    approach: 'I created a signature deep-red system with expressive script lettering, then designed weekly and seasonal campaigns around “Far & Beyond”.',
+    outcome: 'An ongoing series that keeps the shop recognisable week after week.',
+    role: 'Social media design & management',
     title: "Zayre Gadgets",
     kind: "Social Media · Retail Tech",
     year: "2026",

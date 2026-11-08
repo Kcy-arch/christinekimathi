@@ -7,9 +7,9 @@ export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
       { title: "About — Christine Kimathi, Founder of Fiora" },
-      { name: "description", content: "Christine Kimathi is a graphic designer, brand identity designer and founder of Fiora." },
+      { name: "description", content: "Christine Kimathi is a creative designer, brand identity designer and founder of Fiora." },
       { property: "og:title", content: "About Christine Kimathi" },
-      { property: "og:description", content: "Graphic designer, social media manager since 2023 and founder of Fiora." },
+      { property: "og:description", content: "Creative designer, social media manager since 2023 and founder of Fiora." },
     ],
   }),
   component: About,
@@ -18,7 +18,7 @@ export const Route = createFileRoute("/about")({
 const skills = ["Brand identity systems", "Logo design", "Brand guidelines", "Social media design & management", "Print & digital campaigns", "Typography & layout"];
 const strengths = ["Analytical thinking", "Clear communication", "Leadership", "Adaptability"];
 const timeline = [
-  ["2023 — now", "Graphic Designer & Social Media Manager", "Designing campaigns, posters and brand assets for growing businesses."],
+  ["2023 — now", "Creative Designer & Social Media Manager", "Designing campaigns, posters and brand assets for growing businesses."],
   ["Now", "Founder & Creative Lead, Fiora", "A premium minimalist design studio. Where Brands Bloom."],
   ["2025", "ALX Graphic Design & Professional Foundations", "Formal training in design principles, tools, visual communication and professional skills."],
   ["Leadership", "AIESEC & Millennium Fellowship", "Leading teams, organizing projects and working across cultures."],
@@ -43,7 +43,7 @@ function About() {
             Hi, I'm <em className="text-primary">Christine</em>.
           </h1>
           <p className="mt-8 text-xl leading-relaxed">
-            I'm a graphic designer who turns ideas into identities. Since 2023 I've designed and managed visuals for
+            I'm a creative designer who turns ideas into identities. Since 2023 I've designed and managed visuals for
             brands in food, wellness, education, retail tech and hospitality — and in founding <strong>Fiora</strong>, I made it my
             mission to help brands bloom through calm, considered, memorable design.
           </p>
@@ -69,6 +69,19 @@ function About() {
             </div>
           </div>
         </div>
+      </div>
+
+      <div className="mt-28 grid gap-10 md:grid-cols-3">
+        {[
+          ["My philosophy", "Design is a clear message, told beautifully, to the right people. I strip a brand back to what it truly needs to say — then give it a look people remember."],
+          ["What makes me different", "I think like a strategist before I design. I listen first, ask why, and build complete systems — not one-off graphics — so a brand stays consistent long after handover."],
+          ["My role at Fiora", "I founded Fiora and lead it as Creative Director: I meet every client, shape the strategy, design the identities and personally oversee every piece that leaves the studio."],
+        ].map(([t, d]) => (
+          <div key={t} className="border-t-2 border-primary pt-6">
+            <h2 className="font-display text-3xl">{t}</h2>
+            <p className="mt-4 leading-relaxed text-muted-foreground">{d}</p>
+          </div>
+        ))}
       </div>
 
       <div className="mt-28">
