@@ -44,7 +44,15 @@ function Work() {
               <p className="mt-2 text-xs font-semibold uppercase tracking-widest text-primary">
                 {p.kind} · {p.year}
               </p>
-              <p className="mt-5 leading-relaxed">{p.blurb}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{p.client}</p>
+              <dl className="mt-6 space-y-5">
+                {([["How they came to me", p.brief], ["What I came up with", p.approach], ["The result", p.outcome], ["My role", p.role]] as const).map(([k, v]) => (
+                  <div key={k} className="border-l-2 border-accent pl-4">
+                    <dt className="text-xs font-bold uppercase tracking-[0.2em] text-accent">{k}</dt>
+                    <dd className="mt-1 leading-relaxed">{v}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           </article>
         ))}
