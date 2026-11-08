@@ -44,7 +44,7 @@ function About() {
           </h1>
           <p className="mt-8 text-xl leading-relaxed">
             I'm a graphic designer who turns ideas into identities. Since 2023 I've designed and managed visuals for
-            brands in food, wellness, education and hospitality — and in founding <strong>Fiora</strong>, I made it my
+            brands in food, wellness, education, retail tech and hospitality — and in founding <strong>Fiora</strong>, I made it my
             mission to help brands bloom through calm, considered, memorable design.
           </p>
           <p className="mt-5 leading-relaxed text-muted-foreground">
