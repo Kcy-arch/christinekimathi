@@ -1,0 +1,79 @@
+import { createFileRoute } from "@tanstack/react-router";
+import portrait from "@/assets/christine_portrait.jpg.asset.json";
+
+export const Route = createFileRoute("/about")({
+  head: () => ({
+    meta: [
+      { title: "About — Christine Kimathi, Founder of Fiora" },
+      { name: "description", content: "Christine Kimathi is a graphic designer, brand identity designer and founder of Fiora." },
+      { property: "og:title", content: "About Christine Kimathi" },
+      { property: "og:description", content: "Graphic designer, social media manager since 2023 and founder of Fiora." },
+    ],
+  }),
+  component: About,
+});
+
+const skills = ["Brand identity systems", "Logo design", "Brand guidelines", "Social media design & management", "Print & digital campaigns", "Typography & layout"];
+const strengths = ["Analytical thinking", "Clear communication", "Leadership", "Adaptability"];
+const timeline = [
+  ["2023 — now", "Graphic Designer & Social Media Manager", "Designing campaigns, posters and brand assets for growing businesses."],
+  ["Now", "Founder & Creative Lead, Fiora", "A premium minimalist design studio. Where Brands Bloom."],
+  ["Certified", "ALX Graphic Design", "Formal training in design principles, tools and visual communication."],
+  ["Leadership", "AIESEC & Millennium Fellowship", "Leading teams, organizing projects and working across cultures."],
+];
+
+function About() {
+  return (
+    <section className="mx-auto max-w-7xl px-5 py-16 md:px-10 md:py-24">
+      <div className="grid gap-12 md:grid-cols-12">
+        <div className="md:col-span-5">
+          <div className="relative">
+            <div className="absolute inset-0 translate-x-4 translate-y-4 bg-primary" />
+            <img src={portrait.url} alt="Christine Kimathi" className="relative aspect-[4/5] w-full object-cover object-top" />
+          </div>
+        </div>
+        <div className="md:col-span-7">
+          <h1 className="rise font-display text-6xl leading-[0.9] md:text-8xl">
+            Hi, I'm <em className="text-primary">Christine</em>.
+          </h1>
+          <p className="mt-8 text-xl leading-relaxed">
+            I'm a graphic designer who turns ideas into identities. Since 2023 I've designed and managed visuals for
+            brands in food, wellness, education and hospitality — and in founding <strong>Fiora</strong>, I made it my
+            mission to help brands bloom through calm, considered, memorable design.
+          </p>
+          <p className="mt-5 leading-relaxed text-muted-foreground">
+            My leadership work with AIESEC and the Millennium Fellowship taught me to listen, plan and deliver — so
+            clients get a designer who thinks about strategy, not just pixels.
+          </p>
+          <div className="mt-10 grid gap-8 sm:grid-cols-2">
+            <div>
+              <h2 className="text-xs font-bold uppercase tracking-[0.25em] text-accent">What I do</h2>
+              <ul className="mt-4 space-y-2">
+                {skills.map((s) => <li key={s} className="border-b border-border pb-2">{s}</li>)}
+              </ul>
+            </div>
+            <div>
+              <h2 className="text-xs font-bold uppercase tracking-[0.25em] text-accent">How I work</h2>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {strengths.map((s) => <span key={s} className="rounded-full bg-lime px-4 py-2 text-sm font-semibold">{s}</span>)}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-28">
+        <h2 className="font-display text-5xl md:text-7xl">The <em className="text-accent">journey</em></h2>
+        <div className="mt-10 divide-y divide-border border-y border-border">
+          {timeline.map(([when, what, desc]) => (
+            <div key={what} className="grid gap-2 py-6 md:grid-cols-12">
+              <p className="text-sm font-semibold uppercase tracking-widest text-primary md:col-span-3">{when}</p>
+              <p className="font-display text-2xl md:col-span-4">{what}</p>
+              <p className="text-muted-foreground md:col-span-5">{desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

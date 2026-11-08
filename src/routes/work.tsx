@@ -1,0 +1,47 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { projects } from "@/lib/site";
+
+export const Route = createFileRoute("/work")({
+  head: () => ({
+    meta: [
+      { title: "Work — Christine Kimathi, Graphic Designer" },
+      { name: "description", content: "Brand books, identities, banners and social posters designed by Christine Kimathi." },
+      { property: "og:title", content: "Work — Christine Kimathi" },
+      { property: "og:description", content: "Brand identity and graphic design projects by Christine Kimathi." },
+    ],
+  }),
+  component: Work,
+});
+
+function Work() {
+  return (
+    <section className="mx-auto max-w-7xl px-5 py-16 md:px-10 md:py-24">
+      <h1 className="rise font-display text-7xl leading-none md:text-[10rem]">
+        The <em className="text-primary">work</em>
+      </h1>
+      <p className="mt-6 max-w-lg text-lg text-muted-foreground">
+        Identities, brand books and campaign visuals — each built around what the brand needs to say.
+      </p>
+      <div className="mt-20 space-y-28">
+        {projects.map((p, i) => (
+          <article key={p.no} className="grid items-center gap-8 md:grid-cols-12">
+            <div className={`md:col-span-8 ${i % 2 ? "md:order-2" : ""}`}>
+              <div className="relative">
+                <div className={`absolute -inset-3 -z-10 rounded-sm ${["bg-blush", "bg-lime", "bg-clay", "bg-primary"][i]}`} style={{ transform: `rotate(${i % 2 ? 2 : -2}deg)` }} />
+                <img src={p.img} alt={`${p.title} — ${p.kind}`} loading="lazy" className="w-full rounded-sm object-cover shadow-xl" />
+              </div>
+            </div>
+            <div className="md:col-span-4">
+              <p className="font-display text-8xl italic text-accent">{p.no}</p>
+              <h2 className="mt-2 font-display text-4xl">{p.title}</h2>
+              <p className="mt-2 text-xs font-semibold uppercase tracking-widest text-primary">
+                {p.kind} · {p.year}
+              </p>
+              <p className="mt-5 leading-relaxed">{p.blurb}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
