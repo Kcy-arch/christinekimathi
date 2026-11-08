@@ -27,9 +27,16 @@ function Work() {
           <article key={p.no} className="grid items-center gap-8 md:grid-cols-12">
             <div className={`md:col-span-8 ${i % 2 ? "md:order-2" : ""}`}>
               <div className="relative">
-                <div className={`absolute -inset-3 -z-10 rounded-sm ${["bg-blush", "bg-lime", "bg-clay", "bg-primary"][i]}`} style={{ transform: `rotate(${i % 2 ? 2 : -2}deg)` }} />
+                <div className={`absolute -inset-3 -z-10 rounded-sm ${["bg-blush", "bg-lime", "bg-clay", "bg-primary", "bg-accent"][i % 5]}`} style={{ transform: `rotate(${i % 2 ? 2 : -2}deg)` }} />
                 <img src={p.img} alt={`${p.title} — ${p.kind}`} loading="lazy" className="w-full rounded-sm object-cover shadow-xl" />
               </div>
+              {p.gallery && (
+                <div className="mt-6 grid grid-cols-3 gap-3 md:grid-cols-5">
+                  {p.gallery.map((g) => (
+                    <img key={g} src={g} alt={`${p.title} social post`} loading="lazy" className="aspect-[4/5] w-full rounded-sm object-cover shadow-md transition-transform hover:-translate-y-1" />
+                  ))}
+                </div>
+              )}
             </div>
             <div className="md:col-span-4">
               <p className="font-display text-8xl italic text-accent">{p.no}</p>

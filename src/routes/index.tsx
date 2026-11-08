@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import portrait from "@/assets/christine_portrait.jpg.asset.json";
-import { projects } from "@/lib/site";
+import { projects, FIORA_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -65,7 +65,7 @@ function Index() {
             <div className="absolute -right-4 -top-4 h-28 w-28 rounded-full bg-lime" />
             <img
               src={portrait.url}
-              alt="Christine Kimathi in a cobalt blue suit"
+              alt="Christine Kimathi"
               className="relative aspect-[4/5] w-full rounded-t-full object-cover object-top shadow-2xl"
             />
             <div className="absolute -bottom-6 -left-4 grid h-32 w-32 place-items-center rounded-full bg-ink text-paper md:-left-12">
@@ -105,7 +105,7 @@ function Index() {
           </Link>
         </div>
         <div className="grid gap-8 md:grid-cols-12">
-          {projects.map((p, i) => {
+          {projects.slice(0, 4).map((p, i) => {
             const layout = ["md:col-span-7", "md:col-span-5 md:mt-24", "md:col-span-5 md:mt-12", "md:col-span-7"][i];
             return (
               <Link key={p.no} to="/work" className={`group block ${layout}`}>
@@ -150,6 +150,15 @@ function Index() {
             ))}
           </div>
         </div>
+      </section>
+
+      {/* FIORA */}
+      <section className="mx-auto max-w-7xl px-5 pt-24 md:px-10">
+        <a href={FIORA_URL} target="_blank" rel="noreferrer" className="group grid items-center gap-6 border-y border-border py-12 md:grid-cols-12">
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-accent md:col-span-3">The studio</p>
+          <p className="font-display text-5xl md:col-span-7 md:text-7xl">Visit <em className="text-primary">Fiora</em> — Where Brands Bloom</p>
+          <ArrowUpRight className="h-12 w-12 transition-transform group-hover:rotate-45 md:col-span-2 md:justify-self-end" />
+        </a>
       </section>
 
       {/* CTA */}

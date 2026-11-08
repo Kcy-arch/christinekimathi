@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { FIORA_URL } from "@/lib/site";
 
 const links = [
   { to: "/", label: "Index" },
@@ -40,7 +41,7 @@ export function SiteFooter() {
     <footer className="bg-ink text-paper">
       <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-12 md:flex-row md:items-end md:justify-between md:px-10">
         <div>
-          <p className="font-display text-4xl italic md:text-6xl">Fiora</p>
+          <a href={FIORA_URL} target="_blank" rel="noreferrer" className="font-display text-4xl italic hover:text-blush md:text-6xl">Fiora ↗</a>
           <p className="mt-2 text-sm uppercase tracking-[0.3em] text-blush">Where Brands Bloom.</p>
         </div>
         <p className="text-xs uppercase tracking-[0.2em] opacity-60">

@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import portrait from "@/assets/christine_portrait.jpg.asset.json";
+import portrait from "@/assets/christine_garden.jpg.asset.json";
+import speaking from "@/assets/christine_speaking.jpg.asset.json";
+import { FIORA_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -31,6 +33,10 @@ function About() {
             <div className="absolute inset-0 translate-x-4 translate-y-4 bg-primary" />
             <img src={portrait.url} alt="Christine Kimathi" className="relative aspect-[4/5] w-full object-cover object-top" />
           </div>
+          <figure className="mt-12 ml-auto w-3/4">
+            <img src={speaking.url} alt="Christine Kimathi speaking at an event" loading="lazy" className="aspect-[4/5] w-full object-cover object-top" />
+            <figcaption className="mt-3 text-xs uppercase tracking-widest text-muted-foreground">On stage — leading & speaking</figcaption>
+          </figure>
         </div>
         <div className="md:col-span-7">
           <h1 className="rise font-display text-6xl leading-[0.9] md:text-8xl">
@@ -45,6 +51,9 @@ function About() {
             My leadership work with AIESEC and the Millennium Fellowship taught me to listen, plan and deliver — so
             clients get a designer who thinks about strategy, not just pixels.
           </p>
+          <a href={FIORA_URL} target="_blank" rel="noreferrer" className="mt-6 inline-block text-sm font-bold uppercase tracking-widest text-primary underline underline-offset-8">
+            Explore Fiora's portfolio ↗
+          </a>
           <div className="mt-10 grid gap-8 sm:grid-cols-2">
             <div>
               <h2 className="text-xs font-bold uppercase tracking-[0.25em] text-accent">What I do</h2>
