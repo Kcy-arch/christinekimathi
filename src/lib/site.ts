@@ -1,3 +1,18 @@
+import pm2 from "@/assets/palm_moraine_page_2.jpg.asset.json";
+import pm6 from "@/assets/palm_moraine_page_6.jpg.asset.json";
+import pm8 from "@/assets/palm_moraine_page_8.jpg.asset.json";
+import pm9 from "@/assets/palm_moraine_page_9.jpg.asset.json";
+import pm13 from "@/assets/palm_moraine_page_13.jpg.asset.json";
+import pm14 from "@/assets/palm_moraine_page_14.jpg.asset.json";
+import mm4 from "@/assets/meraki_page_4.jpg.asset.json";
+import mm6 from "@/assets/meraki_page_6.jpg.asset.json";
+import mm8 from "@/assets/meraki_page_8.jpg.asset.json";
+import mm9 from "@/assets/meraki_page_9.jpg.asset.json";
+import mm11 from "@/assets/meraki_page_11.jpg.asset.json";
+import mm14 from "@/assets/meraki_page_14.jpg.asset.json";
+import lumaGreen from "@/assets/luma_house_green_banner.jpg.asset.json";
+import certGd from "@/assets/alx_graphic_design_certificate.png.asset.json";
+import certPf from "@/assets/alx_professional_foundations_certificate.png.asset.json";
 import luma from "@/assets/luma_house_banner.jpg.asset.json";
 import tt from "@/assets/tt_flavours_poster.jpg.asset.json";
 import palm from "@/assets/palm_moraine_brandbook.jpg.asset.json";
@@ -16,13 +31,15 @@ export const FIORA_URL = "https://designedbyfiora.lovable.app";
 
 export const zayreGallery = [z1.url, z2.url, z3.url, z4.url, z5.url, z6.url];
 
-export const projects: { no: string; title: string; kind: string; year: string; img: string; blurb: string; gallery?: string[] }[] = [
+export const projects: { no: string; title: string; kind: string; year: string; img: string; blurb: string; gallery?: string[]; galleryWide?: boolean }[] = [
   {
     no: "01",
     title: "Palm Moraine School",
     kind: "Brand Identity · Brand Book",
     year: "2025",
     img: palm.url,
+    galleryWide: true,
+    gallery: [pm2.url, pm6.url, pm8.url, pm9.url, pm13.url, pm14.url],
     blurb:
       "A full visual identity guide for a school whose motto is “Refined Gems” — crest, serif typography, gold accents and rules for every touchpoint.",
   },
@@ -32,17 +49,21 @@ export const projects: { no: string; title: string; kind: string; year: string; 
     kind: "Brand Identity · Wellness",
     year: "2025",
     img: meraki.url,
+    galleryWide: true,
+    gallery: [mm4.url, mm6.url, mm8.url, mm9.url, mm11.url, mm14.url],
     blurb:
       "A calm, soulful identity for a wellness sanctuary — soft neutrals, an organic line motif and an editorial serif logotype.",
   },
   {
     no: "03",
     title: "Luma House",
-    kind: "Web Banner · Hospitality",
+    kind: "Web Banners · Food",
     year: "2024",
     img: luma.url,
+    galleryWide: true,
+    gallery: [lumaGreen.url],
     blurb:
-      "A moody, appetite-led banner for an African cuisine restaurant, pairing playful lettering with hand-drawn illustration.",
+      "Two appetite-led banners — a moody dark edition and a fresh green one — for an African cuisine restaurant, pairing playful lettering with hand-drawn illustration.",
   },
   {
     no: "04",
@@ -63,4 +84,9 @@ export const projects: { no: string; title: string; kind: string; year: string; 
     blurb:
       "An ongoing weekly social series for a Nairobi gadget shop — a signature deep-red system, expressive script lettering and seasonal campaigns that keep “Far & Beyond” front of mind.",
   },
+];
+
+export const certificates = [
+  { title: "Graphic Design", issuer: "ALX", date: "December 2025", note: "16-week programme", img: certGd.url, verify: "https://savanna.alxafrica.com/certificates/pXc25GNrT9" },
+  { title: "Professional Foundations", issuer: "ALX", date: "August 2025", note: "Professional skills for the digital age", img: certPf.url, verify: "https://savanna.alxafrica.com/certificates/S6cPMGZpBm" },
 ];

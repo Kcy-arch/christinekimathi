@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import portrait from "@/assets/christine_garden.jpg.asset.json";
 import speaking from "@/assets/christine_speaking.jpg.asset.json";
-import { FIORA_URL } from "@/lib/site";
+import { FIORA_URL, certificates } from "@/lib/site";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -20,7 +20,7 @@ const strengths = ["Analytical thinking", "Clear communication", "Leadership", "
 const timeline = [
   ["2023 — now", "Graphic Designer & Social Media Manager", "Designing campaigns, posters and brand assets for growing businesses."],
   ["Now", "Founder & Creative Lead, Fiora", "A premium minimalist design studio. Where Brands Bloom."],
-  ["Certified", "ALX Graphic Design", "Formal training in design principles, tools and visual communication."],
+  ["2025", "ALX Graphic Design & Professional Foundations", "Formal training in design principles, tools, visual communication and professional skills."],
   ["Leadership", "AIESEC & Millennium Fellowship", "Leading teams, organizing projects and working across cultures."],
 ];
 
@@ -68,6 +68,24 @@ function About() {
               </div>
             </div>
           </div>
+        </div>
+      </div>
+
+      <div className="mt-28">
+        <h2 className="font-display text-5xl md:text-7xl">Proof of <em className="text-primary">learning</em></h2>
+        <div className="mt-10 grid gap-8 md:grid-cols-2">
+          {certificates.map((c) => (
+            <figure key={c.title} className="group">
+              <a href={c.verify} target="_blank" rel="noreferrer" className="block overflow-hidden rounded-sm shadow-xl ring-1 ring-border">
+                <img src={c.img} alt={`${c.issuer} ${c.title} certificate`} loading="lazy" className="w-full transition-transform duration-700 group-hover:scale-[1.03]" />
+              </a>
+              <figcaption className="mt-4 flex flex-wrap items-baseline justify-between gap-2">
+                <span className="font-display text-2xl">{c.issuer} {c.title}</span>
+                <span className="text-xs uppercase tracking-widest text-muted-foreground">{c.date} · {c.note}</span>
+              </figcaption>
+              <a href={c.verify} target="_blank" rel="noreferrer" className="mt-2 inline-block text-xs font-bold uppercase tracking-widest text-primary underline underline-offset-4">Verify certificate ↗</a>
+            </figure>
+          ))}
         </div>
       </div>
 
