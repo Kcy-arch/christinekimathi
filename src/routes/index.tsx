@@ -106,7 +106,7 @@ function Index() {
         </div>
         <div className="grid gap-8 md:grid-cols-12">
           {projects.map((p, i) => {
-            const layout = ["md:col-span-7", "md:col-span-5 md:mt-24", "md:col-span-5", "md:col-span-7 md:-mt-16"][i];
+            const layout = ["md:col-span-7", "md:col-span-5 md:mt-24", "md:col-span-5 md:mt-12", "md:col-span-7"][i];
             return (
               <Link key={p.no} to="/work" className={`group block ${layout}`}>
                 <div className="overflow-hidden rounded-sm bg-muted">
