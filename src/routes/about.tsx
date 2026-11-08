@@ -71,6 +71,19 @@ function About() {
         </div>
       </div>
 
+      <div className="mt-28 grid gap-10 md:grid-cols-3">
+        {[
+          ["My philosophy", "Design is a clear message, told beautifully, to the right people. I strip a brand back to what it truly needs to say — then give it a look people remember."],
+          ["What makes me different", "I think like a strategist before I design. I listen first, ask why, and build complete systems — not one-off graphics — so a brand stays consistent long after handover."],
+          ["My role at Fiora", "I founded Fiora and lead it as Creative Director: I meet every client, shape the strategy, design the identities and personally oversee every piece that leaves the studio."],
+        ].map(([t, d]) => (
+          <div key={t} className="border-t-2 border-primary pt-6">
+            <h2 className="font-display text-3xl">{t}</h2>
+            <p className="mt-4 leading-relaxed text-muted-foreground">{d}</p>
+          </div>
+        ))}
+      </div>
+
       <div className="mt-28">
         <h2 className="font-display text-5xl md:text-7xl">Proof of <em className="text-primary">learning</em></h2>
         <div className="mt-10 grid gap-8 md:grid-cols-2">
