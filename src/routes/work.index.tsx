@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { projects } from "@/lib/site";
+import { Link } from "@tanstack/react-router";
+import { projects, slugify } from "@/lib/site";
 
-export const Route = createFileRoute("/work")({
+export const Route = createFileRoute("/work/")({
   head: () => ({
     meta: [
       { title: "Work — Christine Kimathi, Creative Designer" },
@@ -39,8 +40,8 @@ function Work() {
               )}
             </div>
             <div className="md:col-span-4">
-              <p className="font-display text-8xl italic text-accent">{p.no}</p>
-              <h2 className="mt-2 font-display text-4xl">{p.title}</h2>
+              <p className="font-display text-8xl italic text-bloom">{p.no}</p>
+              <h2 className="mt-2 font-display text-4xl"><Link to="/work/$slug" params={{ slug: slugify(p.title) }} className="hover:text-primary">{p.title} →</Link></h2>
               <p className="mt-2 text-xs font-semibold uppercase tracking-widest text-primary">
                 {p.kind} · {p.year}
               </p>

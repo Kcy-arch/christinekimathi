@@ -31,6 +31,8 @@ export const FIORA_URL = "https://designedbyfiora.lovable.app";
 
 export const zayreGallery = [z1.url, z2.url, z3.url, z4.url, z5.url, z6.url];
 
+export const slugify = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+
 export const projects: { no: string; title: string; kind: string; year: string; img: string; blurb: string; client: string; brief: string; approach: string; outcome: string; role: string; gallery?: string[]; galleryWide?: boolean }[] = [
   {
     no: "01",
