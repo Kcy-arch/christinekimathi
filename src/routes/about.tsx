@@ -6,8 +6,10 @@ import { FIORA_URL, certificates } from "@/lib/site";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website Artfully imagined. Beautifully realised." },
+      { name: "twitter:card", content: "summary_large_image Artfully imagined. Beautifully realised." },
       { title: "About — Christine Kimathi, Founder of Fiora" },
-      { name: "description", content: "Christine Kimathi is a creative designer, brand identity designer and founder of Fiora." },
+      { name: "description", content: "Christine Kimathi is a creative designer, brand identity designer and founder of Fiora. Artfully imagined. Beautifully realised." },
       { property: "og:title", content: "About Christine Kimathi" },
       { property: "og:description", content: "Creative designer, social media manager since 2023 and founder of Fiora." },
     ],
@@ -30,8 +32,8 @@ function About() {
       <div className="grid gap-12 md:grid-cols-12">
         <div className="md:col-span-5">
           <div className="relative">
-            <div className="absolute inset-0 translate-x-4 translate-y-4 bg-primary" />
-            <img src={portrait.url} alt="Christine Kimathi" className="relative aspect-[4/5] w-full object-cover object-top" />
+            <div className="portrait-bloom absolute -inset-4" />
+            <img src={portrait.url} alt="Christine Kimathi" className="petal-mask relative aspect-[4/5] w-full object-cover object-top" />
           </div>
           <figure className="mt-12 ml-auto w-3/4">
             <img src={speaking.url} alt="Christine Kimathi speaking at an event" loading="lazy" className="aspect-[4/5] w-full object-cover object-top" />
@@ -40,7 +42,7 @@ function About() {
         </div>
         <div className="md:col-span-7">
           <h1 className="rise font-display text-6xl leading-[0.9] md:text-8xl">
-            Hi, I'm <em className="text-primary">Christine</em>.
+            Behind the <em className="font-script text-primary">blooms.</em>
           </h1>
           <p className="mt-8 text-xl leading-relaxed">
             I'm a creative designer who turns ideas into identities. Since 2023 I've designed and managed visuals for
@@ -71,7 +73,7 @@ function About() {
         </div>
       </div>
 
-      <div className="mt-28 grid gap-10 md:grid-cols-3">
+      <div className="bloom-in mt-28 grid gap-10 md:grid-cols-3">
         {[
           ["My philosophy", "Design is a clear message, told beautifully, to the right people. I strip a brand back to what it truly needs to say — then give it a look people remember."],
           ["What makes me different", "I think like a strategist before I design. I listen first, ask why, and build complete systems — not one-off graphics — so a brand stays consistent long after handover."],
@@ -85,7 +87,7 @@ function About() {
       </div>
 
       <div className="mt-28">
-        <h2 className="font-display text-5xl md:text-7xl">Proof of <em className="text-primary">learning</em></h2>
+        <h2 className="font-display text-5xl italic md:text-7xl">Proof of <em className="text-primary">learning</em></h2>
         <div className="mt-10 grid gap-8 md:grid-cols-2">
           {certificates.map((c) => (
             <figure key={c.title} className="group">
@@ -103,7 +105,7 @@ function About() {
       </div>
 
       <div className="mt-28">
-        <h2 className="font-display text-5xl md:text-7xl">The <em className="text-accent">journey</em></h2>
+        <h2 className="font-display text-5xl italic md:text-7xl">The <em className="text-accent">journey</em></h2>
         <div className="mt-10 divide-y divide-border border-y border-border">
           {timeline.map(([when, what, desc]) => (
             <div key={what} className="grid gap-2 py-6 md:grid-cols-12">

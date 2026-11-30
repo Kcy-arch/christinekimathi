@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Portfolio presentation
+- Reuse Logo, ProjectCard and ProjectImages across pages; a single Radix-based Lightbox handles all project visuals to keep keyboard, touch and focus behavior consistent.
+- Keep project stories and galleries in the shared site data; presentation changes must not replace professional content.
+- Define atmospheric backgrounds and visual roles in the global stylesheet so the approved palette stays consistent.

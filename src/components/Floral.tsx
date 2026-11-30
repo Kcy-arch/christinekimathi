@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { useEffect, useState, type ReactNode } from "react";
 
 export function Flower({ className = "", color = "currentColor" }: { className?: string; color?: string }) {
@@ -18,7 +19,7 @@ export function FloralFx() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const n = window.innerWidth < 768 ? 7 : 14;
-    setPetals(Array.from({ length: n }, (_, i) => ({ l: Math.random() * 100, d: 14 + Math.random() * 14, delay: -Math.random() * 25, s: 10 + Math.random() * 12, c: PETAL_COLORS[i % 5]!, dx: Math.random() * 160 - 80 })));
+    setPetals(Array.from({ length: n }, (_, i) => ({ l: Math.random() * 100, d: 14 + Math.random() * 14, delay: -Math.random() * 25, s: 10 + Math.random() * 12, c: PETAL_COLORS[i % 5] ?? "var(--blush)", dx: Math.random() * 160 - 80 })));
     if (!window.matchMedia("(pointer: fine)").matches) return;
     let last = 0;
     const onMove = (e: MouseEvent) => {
@@ -66,7 +67,7 @@ export function FlowerButton({ children, href, onClick, className = "", external
     </>
   );
   const cls = `flower-btn group relative inline-flex items-center gap-3 overflow-hidden rounded-full border border-current px-6 py-3.5 text-sm font-medium uppercase tracking-[0.2em] transition-all duration-500 hover:border-transparent hover:bg-peach hover:text-ink hover:shadow-bloom ${className}`;
-  return href ? <a href={href} className={cls} {...(external ? { target: "_blank", rel: "noreferrer" } : {})}>{inner}</a> : <button onClick={onClick} className={cls}>{inner}</button>;
+  return href ? <a href={href} className={cls} {...(external ? { target: "_blank", rel: "noreferrer" } : {})}>{inner}</a> : <Button variant="ghost" onClick={onClick} className={`h-auto ${cls}`}>{inner}</Button>;
 }
 
 export function BotanicalDivider({ className = "" }: { className?: string }) {

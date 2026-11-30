@@ -1,5 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { projects, slugify } from "@/lib/site";
+import { ProjectImages } from "@/components/Lightbox";
 import { BotanicalDivider } from "@/components/Floral";
 
 export const Route = createFileRoute("/work/$slug")({
@@ -11,19 +12,21 @@ export const Route = createFileRoute("/work/$slug")({
   head: ({ loaderData }) => {
     const p = loaderData ? projects[loaderData.i] : undefined;
     const t = p ? `${p.title} — ${p.kind} | Christine Kimathi` : "Project — Christine Kimathi";
-    return { meta: [{ title: t }, { name: "description", content: p?.blurb ?? "" }, { property: "og:title", content: t }, { property: "og:description", content: p?.blurb ?? "" }] };
+    return { meta: [{ property: "og:type", content: "article" }, { name: "twitter:card", content: "summary_large_image" }, { title: t }, { name: "description", content: `${p?.blurb ?? ""} Artfully imagined. Beautifully realised.` }, { property: "og:title", content: t }, { property: "og:description", content: `${p?.blurb ?? ""} Artfully imagined. Beautifully realised.` }] };
   },
   component: Project,
 });
 
 function Project() {
   const { i } = Route.useLoaderData();
-  const p = projects[i]!;
-  const next = projects[(i + 1) % projects.length]!;
+  const p = projects[i];
+  const next = projects[(i + 1) % projects.length];
+  if (!p || !next) return null;
+  const images = [...new Set([p.img, ...(p.gallery ?? [])])];
   return (
     <article>
-      <header className="grain relative overflow-hidden bg-ink text-paper">
-        <div className="blob absolute -right-24 -top-24 h-96 w-96 bg-violet blur-2xl" />
+      <header className="grain bloom-atmosphere relative overflow-hidden bg-ink text-paper">
+        
         <div className="relative mx-auto max-w-7xl px-5 py-16 md:px-10 md:py-24">
           <Link to="/work" className="text-xs uppercase tracking-[0.2em] text-lilac hover:text-blush">← All work</Link>
           <p className="mt-8 font-display text-xl italic text-blush">{p.kind} · {p.year}</p>
@@ -32,10 +35,11 @@ function Project() {
         </div>
       </header>
       <div className="mx-auto max-w-6xl px-5 md:px-10">
-        <img src={p.img} alt={`${p.title} — ${p.kind}`} className="petal-card -mt-6 w-full object-cover shadow-bloom md:-mt-10" />
+        <div className="relative mt-8"><ProjectImages images={images} title={p.title} /></div>
         <div className="mt-16 grid gap-12 md:grid-cols-12">
           <div className="space-y-10 md:col-span-8">
-            {([["Overview — how they came to me", p.brief], ["What I came up with", p.approach], ["The result", p.outcome]] as const).map(([k, v]) => (
+            <section><h2 className="font-display text-3xl italic text-primary">Project overview</h2><p className="mt-3 text-lg leading-relaxed">{p.blurb}</p></section>
+            {([["The challenge & creative brief", p.brief], ["Creative approach", p.approach], ["The result", p.outcome]] as const).map(([k, v]) => (
               <section key={k} className="bloom-in">
                 <h2 className="font-display text-3xl italic text-primary">{k}</h2>
                 <p className="mt-3 text-lg font-light leading-relaxed">{v}</p>
@@ -50,14 +54,6 @@ function Project() {
             </div>
           </aside>
         </div>
-        {p.gallery && (
-          <section className="mt-20">
-            <h2 className="font-display text-5xl">The <em className="text-bloom">gallery</em></h2>
-            <div className="mt-8 grid gap-5 sm:grid-cols-2">
-              {p.gallery.map((g, j) => <img key={g} src={g} alt={`${p.title} — visual ${j + 1}`} loading="lazy" className="lift bloom-in petal-card w-full object-cover" />)}
-            </div>
-          </section>
-        )}
         <BotanicalDivider className="mt-10" />
         <Link to="/work/$slug" params={{ slug: slugify(next.title) }} className="group mb-24 block text-center">
           <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">Next project</p>
