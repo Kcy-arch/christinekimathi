@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { projects, slugify } from "@/lib/site";
 import { ProjectImages } from "@/components/Lightbox";
 import { BotanicalDivider } from "@/components/Floral";
+import { SITE, OG_IMAGE } from "@/lib/seo";
 
 export const Route = createFileRoute("/work/$slug")({
   loader: ({ params }) => {
@@ -12,7 +13,22 @@ export const Route = createFileRoute("/work/$slug")({
   head: ({ loaderData }) => {
     const p = loaderData ? projects[loaderData.i] : undefined;
     const t = p ? `${p.title} — ${p.kind} | Christine Kimathi` : "Project — Christine Kimathi";
-    return { meta: [{ property: "og:type", content: "article" }, { name: "twitter:card", content: "summary_large_image" }, { title: t }, { name: "description", content: `${p?.blurb ?? ""} Artfully imagined. Beautifully realised.` }, { property: "og:title", content: t }, { property: "og:description", content: `${p?.blurb ?? ""} Artfully imagined. Beautifully realised.` }] };
+    const url = `${SITE}/work/${p ? slugify(p.title) : ""}`;
+    const img = p ? `${SITE}${p.img}` : OG_IMAGE;
+    return {
+      meta: [
+        { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { title: t },
+        { name: "description", content: `${p?.blurb ?? ""} Artfully imagined. Beautifully realised.` },
+        { property: "og:title", content: t },
+        { property: "og:description", content: `${p?.blurb ?? ""} Artfully imagined. Beautifully realised.` },
+        { property: "og:url", content: url },
+        { property: "og:image", content: img },
+        { name: "twitter:image", content: img },
+      ],
+      links: [{ rel: "canonical", href: url }],
+    };
   },
   component: Project,
 });

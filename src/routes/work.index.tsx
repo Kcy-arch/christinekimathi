@@ -1,17 +1,22 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ProjectCard } from "@/components/ProjectCard";
 import { projects } from "@/lib/site";
+import { SITE, OG_IMAGE } from "@/lib/seo";
 
 export const Route = createFileRoute("/work/")({
   head: () => ({
     meta: [
-      { property: "og:type", content: "website Artfully imagined. Beautifully realised." },
-      { name: "twitter:card", content: "summary_large_image Artfully imagined. Beautifully realised." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Work — Christine Kimathi, Creative Designer" },
       { name: "description", content: "Brand books, identities, banners and social posters designed by Christine Kimathi. Artfully imagined. Beautifully realised." },
       { property: "og:title", content: "Work — Christine Kimathi" },
       { property: "og:description", content: "Brand identity and creative design projects by Christine Kimathi." },
+      { property: "og:url", content: `${SITE}/work` },
+      { property: "og:image", content: OG_IMAGE },
+      { name: "twitter:image", content: OG_IMAGE },
     ],
+    links: [{ rel: "canonical", href: `${SITE}/work` }],
   }),
   component: Work,
 });

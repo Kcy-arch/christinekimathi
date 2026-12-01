@@ -2,17 +2,22 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight, Mail, Linkedin } from "lucide-react";
 import { FlowerButton } from "@/components/Floral";
 import { EMAIL, LINKEDIN } from "@/lib/site";
+import { SITE, OG_IMAGE } from "@/lib/seo";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { property: "og:type", content: "website Artfully imagined. Beautifully realised." },
-      { name: "twitter:card", content: "summary_large_image Artfully imagined. Beautifully realised." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Contact — Hire Christine Kimathi" },
       { name: "description", content: "Get in touch with Christine Kimathi for brand identity, logo and creative design work. Artfully imagined. Beautifully realised." },
       { property: "og:title", content: "Contact Christine Kimathi" },
       { property: "og:description", content: "Start a brand identity or design project with Christine Kimathi of Fiora." },
+      { property: "og:url", content: `${SITE}/contact` },
+      { property: "og:image", content: OG_IMAGE },
+      { name: "twitter:image", content: OG_IMAGE },
     ],
+    links: [{ rel: "canonical", href: `${SITE}/contact` }],
   }),
   component: Contact,
 });

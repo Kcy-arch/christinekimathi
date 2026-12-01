@@ -1,10 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-import portrait from "@/assets/christine_portrait.jpg.asset.json";
 import { projects, FIORA_URL, EMAIL, LINKEDIN } from "@/lib/site";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Button } from "@/components/ui/button";
 import { BotanicalDivider, Flower, FlowerButton } from "@/components/Floral";
+import { asset } from "@/lib/media";
+import { SITE, OG_IMAGE } from "@/lib/seo";
+const portrait = asset("christine_portrait.jpg");
+
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -15,7 +18,11 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "Artfully imagined. Beautifully realised. Creative & brand identity design by Christine Kimathi, founder of Fiora." },
       { property: "og:title", content: "Christine Kimathi — Artfully imagined. Beautifully realised." },
       { property: "og:description", content: "Artfully imagined. Beautifully realised. Brand identities and visual stories by Christine Kimathi." },
+      { property: "og:url", content: SITE },
+      { property: "og:image", content: OG_IMAGE },
+      { name: "twitter:image", content: OG_IMAGE },
     ],
+    links: [{ rel: "canonical", href: SITE }],
   }),
   component: Index,
 });

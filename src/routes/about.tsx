@@ -1,18 +1,25 @@
 import { createFileRoute } from "@tanstack/react-router";
-import portrait from "@/assets/christine_garden.jpg.asset.json";
-import speaking from "@/assets/christine_speaking.jpg.asset.json";
 import { FIORA_URL, certificates } from "@/lib/site";
+import { asset } from "@/lib/media";
+import { SITE, OG_IMAGE } from "@/lib/seo";
+const portrait = asset("christine_garden.jpg");
+const speaking = asset("christine_speaking.jpg");
+
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { property: "og:type", content: "website Artfully imagined. Beautifully realised." },
-      { name: "twitter:card", content: "summary_large_image Artfully imagined. Beautifully realised." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "About — Christine Kimathi, Founder of Fiora" },
       { name: "description", content: "Christine Kimathi is a creative designer, brand identity designer and founder of Fiora. Artfully imagined. Beautifully realised." },
       { property: "og:title", content: "About Christine Kimathi" },
       { property: "og:description", content: "Creative designer, social media manager since 2023 and founder of Fiora." },
+      { property: "og:url", content: `${SITE}/about` },
+      { property: "og:image", content: OG_IMAGE },
+      { name: "twitter:image", content: OG_IMAGE },
     ],
+    links: [{ rel: "canonical", href: `${SITE}/about` }],
   }),
   component: About,
 });
